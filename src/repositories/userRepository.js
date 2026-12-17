@@ -1,4 +1,3 @@
-
 const prisma = require('../db');
 
 async function create(user) {
@@ -41,38 +40,8 @@ async function findById(id) {
   });
 }
 
-async function updateProfile(id, nama, email) {
-  try {
-    return await prisma.user.update({
-      where: { id },
-      data: {
-        nama,
-        email,
-      },
-    });
-  } catch (error) {
-    if (error.code === 'P2002') {
-      const { ConflictError } = require('../errors');
-      throw new ConflictError('email sudah digunakan oleh pengguna lain');
-    }
-
-    throw error;
-  }
-}
-
-async function updatePassword(id, hashedPassword) {
-  return prisma.user.update({
-    where: { id },
-    data: {
-      password: hashedPassword,
-    },
-  });
-}
-
 module.exports = {
   create,
   findByEmail,
   findById,
-  updateProfile,
-  updatePassword,
 };

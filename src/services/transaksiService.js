@@ -1,4 +1,3 @@
-
 const transaksiRepository = require('../repositories/transaksiRepository');
 const { normalizePagination } = require('../utils/pagination');
 const { validate } = require('../utils/validate');
@@ -71,10 +70,6 @@ async function authorizeOwner(id, userId) {
   return transaksi;
 }
 
-async function getById(id, userId) {
-  return authorizeOwner(id, userId);
-}
-
 async function create(userId, input) {
   const data = validate(input, aturanTransaksi);
 
@@ -102,7 +97,6 @@ async function remove(id, userId) {
 
 module.exports = {
   list,
-  getById,
   create,
   update,
   remove,

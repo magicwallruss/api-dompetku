@@ -1,4 +1,3 @@
-
 const transaksiService = require('../services/transaksiService');
 const { ok, paginated } = require('../utils/response');
 const { parseId } = require('../utils/validate');
@@ -47,41 +46,6 @@ async function list(req, res, next) {
       result.pagination.limit,
       result.pagination.total
     );
-  } catch (err) {
-    next(err);
-  }
-}
-
-/**
- * @swagger
- * /api/transaksi/{id}:
- *   get:
- *     summary: Menampilkan detail transaksi
- *     tags: [Transaksi]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: integer
- *         description: ID transaksi
- *     responses:
- *       200:
- *         description: Detail transaksi berhasil ditampilkan
- *       401:
- *         description: Token tidak valid
- *       403:
- *         description: Tidak memiliki akses ke transaksi ini
- *       404:
- *         description: Transaksi tidak ditemukan
- */
-async function getById(req, res, next) {
-  try {
-    const id = parseId(req.params.id);
-    const result = await transaksiService.getById(id, req.userId);
-    ok(res, 200, result);
   } catch (err) {
     next(err);
   }
@@ -248,4 +212,4 @@ async function remove(req, res, next) {
   }
 }
 
-module.exports = { list, getById, create, update, remove };
+module.exports = { list, create, update, remove };

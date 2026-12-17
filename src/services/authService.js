@@ -1,4 +1,3 @@
-
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const config = require('../config');
@@ -106,40 +105,6 @@ async function profile(userId) {
   return toSafeUser(user);
 }
 
-async function updateProfile(userId, nama, email) {
-  if (!nama || !email) {
-    throw new InvalidInputError('gagal memperbarui profil');
-  }
-
-  await userRepository.updateProfile(userId, nama, email);
-}
-
-async function updatePassword(userId, passwordLama, passwordBaru) {
-  const user = await userRepository.findById(userId);
-
-  if (!user) {
-    throw new NotFoundError();
-  }
-
-  const match = await bcrypt.compare(passwordLama, user.password);
-
-  if (!match) {
-    throw new InvalidInputError(
-      'password lama salah atau password baru terlalu pendek'
-    );
-  }
-
-  if (!passwordBaru || passwordBaru.length < 6) {
-    throw new InvalidInputError(
-      'password lama salah atau password baru terlalu pendek'
-    );
-  }
-
-  const hashed = await bcrypt.hash(passwordBaru, 10);
-
-  await userRepository.updatePassword(userId, hashed);
-}
-
 function generateToken(userId) {
   return jwt.sign(
     { sub: userId },
@@ -155,6 +120,4 @@ module.exports = {
   register,
   login,
   profile,
-  updateProfile,
-  updatePassword,
 };

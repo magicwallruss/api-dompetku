@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 function getOrDefault(key, def) {
@@ -21,5 +20,4 @@ module.exports = {
   databaseUrl,
   jwtSecret,
   port: getOrDefault('PORT', '8080'),
-  uploadDir: getOrDefault('UPLOAD_DIR', './uploads'),
 };

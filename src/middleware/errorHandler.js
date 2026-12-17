@@ -1,26 +1,6 @@
-
-const { InvalidFileTypeError } = require('../utils/upload');
 const { AppError, NotFoundError, ConflictError } = require('../errors');
 
 function errorHandler(err, req, res, next) {
-  if (err instanceof InvalidFileTypeError) {
-    return res.status(400).json({
-      error: {
-        message: err.message,
-        code: 'BAD_REQUEST',
-      },
-    });
-  }
-
-  if (err.code === 'LIMIT_FILE_SIZE') {
-    return res.status(400).json({
-      error: {
-        message: 'form tidak valid atau file terlalu besar',
-        code: 'BAD_REQUEST',
-      },
-    });
-  }
-
   // Menangani error Prisma
   if (err.code === 'P2002') {
     err = new ConflictError('data sudah digunakan');
